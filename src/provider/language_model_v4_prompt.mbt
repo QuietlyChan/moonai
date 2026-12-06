@@ -5,15 +5,15 @@ pub(all) enum LanguageModelV4Message {
   V4SystemMessage(content~ : String, provider_options~ : Map[String, Json])
   V4UserMessage(
     content~ : Array[LanguageModelV4PromptPart],
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   V4AssistantMessage(
     content~ : Array[LanguageModelV4PromptPart],
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   V4ToolMessage(
     content~ : Array[LanguageModelV4PromptPart],
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
 }
 

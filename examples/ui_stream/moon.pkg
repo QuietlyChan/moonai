@@ -1,7 +1,6 @@
 import {
   "QuietlyChan/moonai/ai",
   "QuietlyChan/moonai-examples/shared",
-  "moonbitlang/async",
   "moonbitlang/core/debug",
 }
 

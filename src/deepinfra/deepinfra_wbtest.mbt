@@ -15,7 +15,7 @@ test "deepinfra usage fix adds excluded reasoning tokens" {
         "completion_tokens": 1165,
         "total_tokens": 2175,
         ..
-      }
+      },
     ),
   )
 }

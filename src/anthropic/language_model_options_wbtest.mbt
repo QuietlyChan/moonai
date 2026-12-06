@@ -36,7 +36,7 @@ test "typed custom Anthropic skills resolve provider references at request time"
     prepared.warnings.any(fn(warning) {
       warning
       is @provider.Other(
-        message="code execution tool is required when using skills"
+        message="code execution tool is required when using skills",
       )
     }),
   )

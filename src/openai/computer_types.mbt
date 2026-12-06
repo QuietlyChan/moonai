@@ -34,7 +34,7 @@ pub(all) enum OpenAIComputerAction {
     button~ : OpenAIComputerButton,
     x~ : Double,
     y~ : Double,
-    keys~ : Array[String]?
+    keys~ : Array[String]?,
   )
   ComputerDoubleClick(x~ : Double, y~ : Double, keys~ : Array[String]?)
   ComputerDrag(path~ : Array[OpenAIComputerPoint], keys~ : Array[String]?)
@@ -46,7 +46,7 @@ pub(all) enum OpenAIComputerAction {
     y~ : Double,
     scroll_x~ : Double,
     scroll_y~ : Double,
-    keys~ : Array[String]?
+    keys~ : Array[String]?,
   )
   ComputerTypeText(String)
   ComputerWait

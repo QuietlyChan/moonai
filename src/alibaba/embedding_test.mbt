@@ -12,7 +12,7 @@ async test "Alibaba embedding rejects a direct call above its batch limit" {
       provider~,
       model_id~,
       max_embeddings_per_call~,
-      values=provided_values
+      values=provided_values,
     ) => {
       assert_eq(provider, "alibaba.embedding")
       assert_eq(model_id, "text-embedding-v4")
@@ -56,7 +56,7 @@ async test "Alibaba V4 embedding rejects a call above its batch limit" {
       provider~,
       model_id~,
       max_embeddings_per_call~,
-      values=provided_values
+      values=provided_values,
     ) => {
       assert_eq(provider, "alibaba.embedding")
       assert_eq(model_id, "text-embedding-v4")

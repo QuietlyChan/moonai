@@ -33,12 +33,12 @@ pub(all) enum RealtimeTurnDetection {
   RealtimeServerVad(
     threshold~ : Double?,
     silence_duration_ms~ : Int32?,
-    prefix_padding_ms~ : Int32?
+    prefix_padding_ms~ : Int32?,
   )
   RealtimeSemanticVad(
     threshold~ : Double?,
     silence_duration_ms~ : Int32?,
-    prefix_padding_ms~ : Int32?
+    prefix_padding_ms~ : Int32?,
   )
 }
 
@@ -140,7 +140,7 @@ pub(all) enum RealtimeConversationItem {
   RealtimeFunctionCallOutput(
     call_id~ : String,
     name~ : String?,
-    output~ : String
+    output~ : String,
   )
 }
 
@@ -175,7 +175,7 @@ pub(all) enum RealtimeClientEvent {
   RealtimeConversationItemTruncate(
     item_id~ : String,
     content_index~ : Int32,
-    audio_end_ms~ : Int32
+    audio_end_ms~ : Int32,
   )
   RealtimeResponseCreate(RealtimeResponseCreateOptions?)
   RealtimeResponseCancel
@@ -193,13 +193,13 @@ pub(all) enum RealtimeServerEvent {
   RealtimeAudioCommitted(
     item_id~ : String?,
     previous_item_id~ : String?,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeConversationItemAdded(item_id~ : String, item~ : Json, raw~ : Json)
   RealtimeInputTranscriptionCompleted(
     item_id~ : String,
     transcript~ : String,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeResponseCreated(response_id~ : String, raw~ : Json)
   RealtimeResponseDone(response_id~ : String, status~ : String, raw~ : Json)
@@ -208,46 +208,46 @@ pub(all) enum RealtimeServerEvent {
   RealtimeContentPartAdded(
     response_id~ : String,
     item_id~ : String,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeContentPartDone(response_id~ : String, item_id~ : String, raw~ : Json)
   RealtimeAudioDelta(
     response_id~ : String,
     item_id~ : String,
     delta~ : String,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeAudioDone(response_id~ : String, item_id~ : String, raw~ : Json)
   RealtimeAudioTranscriptDelta(
     response_id~ : String,
     item_id~ : String,
     delta~ : String,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeAudioTranscriptDone(
     response_id~ : String,
     item_id~ : String,
     transcript~ : String?,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeTextDelta(
     response_id~ : String,
     item_id~ : String,
     delta~ : String,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeTextDone(
     response_id~ : String,
     item_id~ : String,
     text~ : String?,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeFunctionCallArgumentsDelta(
     response_id~ : String,
     item_id~ : String,
     call_id~ : String,
     delta~ : String,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeFunctionCallArgumentsDone(
     response_id~ : String,
@@ -255,7 +255,7 @@ pub(all) enum RealtimeServerEvent {
     call_id~ : String,
     name~ : String,
     arguments~ : String,
-    raw~ : Json
+    raw~ : Json,
   )
   RealtimeError(message~ : String, code~ : String?, raw~ : Json)
   RealtimeCustom(raw_type~ : String, raw~ : Json)

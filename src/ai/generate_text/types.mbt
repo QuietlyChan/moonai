@@ -279,7 +279,7 @@ pub(all) suberror InvalidToolInputError {
     tool_call_id~ : String,
     tool_name~ : String,
     input~ : String,
-    message~ : String
+    message~ : String,
   )
 }
 
@@ -297,7 +297,7 @@ pub suberror InvalidToolApprovalSignatureError {
   InvalidToolApprovalSignatureError(
     approval_id~ : String,
     tool_call_id~ : String,
-    reason~ : String
+    reason~ : String,
   )
 }
 
@@ -307,7 +307,7 @@ pub suberror InvalidToolApprovalSignatureError {
 pub(all) suberror ToolCallNotFoundForApprovalError {
   ToolCallNotFoundForApprovalError(
     tool_call_id~ : String,
-    approval_id~ : String
+    approval_id~ : String,
   )
 }
 

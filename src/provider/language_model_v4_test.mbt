@@ -276,7 +276,7 @@ test "V4 call option inputs are independent from legacy tool and format types" {
         schema: Some({ "type": "object", .. }),
         name: Some("result"),
         description: Some("A result object"),
-      }
+      },
     ),
   )
   assert_true(

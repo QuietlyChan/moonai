@@ -34,7 +34,7 @@ fn togetherai_image_value(
 /// Split a `widthxheight` size string into the two integers TogetherAI
 /// expects as `width` and `height`.
 fn togetherai_parse_dimension(value : String) -> Int32? {
-  try @string.parse_int64(value, base=10) catch {
+  try @string.parse_int64(value, radix=10) catch {
     _ => None
   } noraise {
     parsed if parsed > 0L => Some(parsed.to_int())

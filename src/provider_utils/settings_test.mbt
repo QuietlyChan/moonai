@@ -80,7 +80,7 @@ test "missing API key raises a typed provider error" {
       environment_variable_name~,
       api_key_parameter_name~,
       description~,
-      message~
+      message~,
     ) => {
       assert_eq(environment_variable_name, name)
       assert_eq(api_key_parameter_name, "token")

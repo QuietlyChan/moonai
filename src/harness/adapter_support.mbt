@@ -4,11 +4,11 @@ pub(all) enum HarnessV1BridgeTransportConfig {
   HarnessBridgeWebSocket(
     url~ : String,
     token~ : String?,
-    headers~ : Map[String, String]
+    headers~ : Map[String, String],
   )
   HarnessBridgeStdio(HarnessV1StdioConfig)
   HarnessBridgeConnectionFactory(
-    async (HarnessV1StartOptions) -> &HarnessV1BridgeConnection
+    async (HarnessV1StartOptions) -> &HarnessV1BridgeConnection,
   )
 }
 

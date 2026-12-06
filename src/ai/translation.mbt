@@ -58,7 +58,7 @@ pub async fn stream_speech_translation(
           output_text=output,
           duration_in_seconds~,
           usage~,
-          provider_metadata=metadata
+          provider_metadata=metadata,
         ) => {
           final_source_text.val = Some(source)
           final_output_text.val = Some(output)

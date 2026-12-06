@@ -4,7 +4,7 @@
 pub(all) suberror NoSuchProviderError {
   NoSuchProviderError(
     provider_id~ : String,
-    available_provider_ids~ : Array[String]
+    available_provider_ids~ : Array[String],
   )
 }
 
@@ -35,7 +35,7 @@ pub(all) suberror InvalidRegistryModelIdError {
   InvalidRegistryModelIdError(
     value~ : String,
     separator~ : String,
-    model_type~ : @model.ModelType
+    model_type~ : @model.ModelType,
   )
 }
 

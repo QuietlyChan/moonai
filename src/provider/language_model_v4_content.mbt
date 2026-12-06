@@ -52,14 +52,14 @@ pub(all) enum LanguageModelV4Source {
     id~ : String,
     url~ : String,
     title~ : String?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   V4DocumentSource(
     id~ : String,
     media_type~ : String,
     title~ : String,
     filename~ : String?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
 }
 
@@ -309,7 +309,7 @@ pub fn LanguageModelV4Source::from_generated_source(
       media_type~,
       title~,
       filename~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       V4DocumentSource(
         id~,

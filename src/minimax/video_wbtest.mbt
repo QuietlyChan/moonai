@@ -310,7 +310,7 @@ async test "MiniMax video preserves task usage in provider metadata" {
           ..
         },
         ..
-      }
+      },
     ) => {
       assert_eq(total.to_int(), 5)
       assert_eq(input.to_int(), 1)
@@ -554,7 +554,7 @@ async test "MiniMax video V4 owns byte inputs and polling result conversion" {
     result.videos[0]
     is @provider.VideoV4Url(
       url="https://example.com/v4.mp4",
-      media_type="video/mp4"
+      media_type="video/mp4",
     ),
   )
   json_inspect(@json.parse(transport.requests[0].body_text()), content={

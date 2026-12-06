@@ -202,7 +202,7 @@ pub(all) enum TranscriptionModelV4StreamPart {
   TranscriptionV4TranscriptDelta(
     id~ : String?,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionV4TranscriptPartial(
     id~ : String?,
@@ -210,7 +210,7 @@ pub(all) enum TranscriptionModelV4StreamPart {
     start_second~ : Double?,
     duration_in_seconds~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionV4TranscriptFinal(
     id~ : String?,
@@ -218,7 +218,7 @@ pub(all) enum TranscriptionModelV4StreamPart {
     start_second~ : Double?,
     end_second~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionV4ResponseMetadata(ResponseMetadata)
   TranscriptionV4Finish(
@@ -226,7 +226,7 @@ pub(all) enum TranscriptionModelV4StreamPart {
     segments~ : Array[TranscriptionSegment],
     language~ : String?,
     duration_in_seconds~ : Double?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionV4Raw(Json)
   TranscriptionV4Error(StreamErrorInfo)
@@ -247,7 +247,7 @@ pub fn TranscriptionModelV4StreamPart::from_stream_event(
       start_second~,
       duration_seconds~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       TranscriptionV4TranscriptPartial(
         id~,
@@ -263,7 +263,7 @@ pub fn TranscriptionModelV4StreamPart::from_stream_event(
       start_second~,
       end_second~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       TranscriptionV4TranscriptFinal(
         id~,
@@ -280,7 +280,7 @@ pub fn TranscriptionModelV4StreamPart::from_stream_event(
       segments~,
       language~,
       duration_seconds~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       TranscriptionV4Finish(
         text~,
@@ -309,7 +309,7 @@ pub fn TranscriptionModelV4StreamPart::to_stream_event(
       start_second~,
       duration_in_seconds~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       TranscriptionPartial(
         id~,
@@ -325,7 +325,7 @@ pub fn TranscriptionModelV4StreamPart::to_stream_event(
       start_second~,
       end_second~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       TranscriptionFinal(
         id~,
@@ -342,7 +342,7 @@ pub fn TranscriptionModelV4StreamPart::to_stream_event(
       segments~,
       language~,
       duration_in_seconds~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       TranscriptionFinish(
         text~,

@@ -325,20 +325,20 @@ pub(all) enum BatchV4ItemResult {
     id~ : String,
     modality~ : BatchV4Modality,
     result~ : BatchV4ItemPayload,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   BatchItemFailed(
     id~ : String,
     modality~ : BatchV4Modality,
     error~ : BatchV4Error,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   BatchItemTerminated(
     id~ : String,
     modality~ : BatchV4Modality,
     state~ : BatchV4TerminatedState,
     error~ : BatchV4Error?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
 }
 

@@ -6,19 +6,19 @@ pub(all) enum OpenCodeAuthOptions {
   OpenCodeAnthropicAuth(
     api_key~ : String?,
     auth_token~ : String?,
-    base_url~ : String?
+    base_url~ : String?,
   )
   OpenCodeOpenAIAuth(
     api_key~ : String?,
     base_url~ : String?,
     organization~ : String?,
-    project~ : String?
+    project~ : String?,
   )
   OpenCodeCompatibleAuth(
     api_key~ : String?,
     base_url~ : String?,
     name~ : String?,
-    query_params~ : Map[String, String]
+    query_params~ : Map[String, String],
   )
 }
 

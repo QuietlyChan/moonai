@@ -11,7 +11,7 @@ pub(all) enum ToolDefinition {
     input_schema~ : Json,
     input_examples~ : Array[Json],
     strict~ : Bool?,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   ProviderTool(id~ : String, name~ : String, args~ : Json)
 }
@@ -169,19 +169,19 @@ pub(all) enum LanguageModelToolResultContentPart {
     url~ : String,
     media_type~ : String,
     filename~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolFileData(
     data~ : String,
     media_type~ : String,
     filename~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolFileReference(
     reference~ : ProviderReference,
     media_type~ : String,
     filename~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolCustom(provider_options~ : Map[String, Json])
 }
@@ -192,27 +192,27 @@ pub(all) enum LanguageModelToolResultContentPart {
 pub(all) enum LanguageModelToolResultOutput {
   LanguageModelToolTextOutput(
     value~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolJsonOutput(
     value~ : Json,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolExecutionDenied(
     reason~ : String?,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolErrorText(
     value~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolErrorJson(
     value~ : Json,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   LanguageModelToolContent(
     value~ : Array[LanguageModelToolResultContentPart],
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
 }
 

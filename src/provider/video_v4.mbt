@@ -9,17 +9,17 @@ pub(all) enum VideoModelV4File {
   VideoV4Data(
     data~ : String,
     media_type~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   VideoV4Bytes(
     data~ : Bytes,
     media_type~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   VideoV4Url(
     url~ : String,
     media_type~ : String?,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
 }
 

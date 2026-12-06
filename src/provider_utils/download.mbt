@@ -10,7 +10,7 @@ pub(all) suberror DownloadError {
     url~ : String,
     message~ : String,
     status_code~ : Int32?,
-    status_text~ : String?
+    status_text~ : String?,
   )
 }
 
@@ -154,7 +154,7 @@ fn parse_unsigned(value : String, base : Int32) -> Int32? {
 ///|
 fn parse_unsigned_int64(value : String, base : Int32) -> Int64? {
   guard value != "" else { return None }
-  try @string.parse_int64(value, base~) catch {
+  try @string.parse_int64(value, radix=base) catch {
     _ => None
   } noraise {
     parsed if parsed >= 0L => Some(parsed)

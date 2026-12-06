@@ -113,7 +113,7 @@ pub(all) enum MCPResourceContents {
     mime_type~ : String?,
     text~ : String,
     meta~ : Json?,
-    raw~ : Json
+    raw~ : Json,
   )
   MCPBlobResource(
     uri~ : String,
@@ -122,7 +122,7 @@ pub(all) enum MCPResourceContents {
     mime_type~ : String?,
     blob~ : String,
     meta~ : Json?,
-    raw~ : Json
+    raw~ : Json,
   )
 }
 

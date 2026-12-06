@@ -53,7 +53,7 @@ pub(all) enum LanguageModelV4ToolResultContentPart {
     data~ : LanguageModelV4FileData,
     media_type~ : String,
     filename~ : String?,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   V4ToolResultCustomContent(provider_options~ : Map[String, Json])
 }
@@ -104,13 +104,13 @@ pub(all) enum LanguageModelV4ToolResultOutput {
   V4ToolResultJsonOutput(value~ : Json, provider_options~ : Map[String, Json])
   V4ToolResultExecutionDenied(
     reason~ : String?,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   V4ToolResultErrorText(value~ : String, provider_options~ : Map[String, Json])
   V4ToolResultErrorJson(value~ : Json, provider_options~ : Map[String, Json])
   V4ToolResultContentOutput(
     value~ : Array[LanguageModelV4ToolResultContentPart],
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
 }
 
@@ -279,14 +279,14 @@ pub(all) enum LanguageModelV4PromptPart {
   V4PromptReasoningFile(
     data~ : LanguageModelV4FileData,
     media_type~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   V4PromptCustom(kind~ : String, provider_options~ : Map[String, Json])
   V4PromptFile(
     data~ : LanguageModelV4FileData,
     media_type~ : String,
     filename~ : String?,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   V4PromptToolCall(LanguageModelV4ToolCallPart)
   V4PromptToolResult(LanguageModelV4ToolResultPart)
@@ -354,7 +354,7 @@ fn LanguageModelV4ToolResultContentPart::from_legacy(
       reference~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       V4ToolResultFileContent(
         data=V4FileReference(reference),

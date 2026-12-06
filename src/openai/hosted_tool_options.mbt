@@ -35,7 +35,7 @@ pub(all) enum OpenAIFileSearchFilter {
   FileSearchComparison(
     key~ : String,
     operator~ : OpenAIFileSearchComparisonOperator,
-    value~ : Json
+    value~ : Json,
   )
   FileSearchAnd(filters~ : Array[OpenAIFileSearchFilter])
   FileSearchOr(filters~ : Array[OpenAIFileSearchFilter])
@@ -863,7 +863,7 @@ pub(all) enum OpenAICustomToolFormat {
   CustomTextFormat
   CustomGrammarFormat(
     syntax~ : OpenAICustomToolGrammarSyntax,
-    definition~ : String
+    definition~ : String,
   )
 }
 

@@ -346,7 +346,7 @@ async test "generateVideo uses the versioned provider contract and batches" {
     actual.videos[0]
     is @provider.VideoV4Url(
       url="https://example.com/video.mp4",
-      media_type="video/mp4"
+      media_type="video/mp4",
     ),
   )
 }

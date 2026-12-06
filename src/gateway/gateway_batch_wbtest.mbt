@@ -61,3 +61,9 @@ test "gateway batch idempotency key is extracted and omitted" {
   assert_true(fields.get("idempotencyKey") is None)
   assert_eq(fields.get("other"), Some(Json::string("x")))
 }
+
+///|
+test "gateway batch NDJSON accepts LF and CRLF and skips empty lines" {
+  let results = gateway_split_ndjson(b"1\n\r\n2\r\n\n3")
+  assert_eq(results, [Json::number(1), Json::number(2), Json::number(3)])
+}

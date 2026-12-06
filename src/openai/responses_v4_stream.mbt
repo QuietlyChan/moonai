@@ -346,7 +346,7 @@ fn OpenAIResponsesV4StreamMetadata::tool_input_end_metadata(
           ..
         },
         ..
-      }
+      },
     ) =>
       Map([
         (

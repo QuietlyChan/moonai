@@ -134,7 +134,7 @@ fn perplexity_agent_add_source(
 ) -> Unit {
   let (url, ranked) = match source {
     @provider.V4SourceOutput(
-      @provider.V4UrlSource(url~, provider_metadata~, ..)
+      @provider.V4UrlSource(url~, provider_metadata~, ..),
     ) => {
       let ranked = match provider_metadata.get("perplexity") {
         Some({ "resultId": Number(_, ..), .. }) => true

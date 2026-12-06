@@ -359,11 +359,9 @@ fn gateway_split_ndjson(data : Bytes) -> Array[Json] raise {
   let mut start = 0
   let mut i = 0
   while i < total {
-    if data[i] == b'
-' {
+    if data[i] == b'\n' {
       let mut line_end = i
-      if i > start && data[i - 1] == b'
-' {
+      if i > start && data[i - 1] == b'\r' {
         line_end = i - 1
       }
       if line_end > start {

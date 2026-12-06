@@ -73,20 +73,20 @@ pub fn HarnessV1CompactionTrigger::from_string(
 pub(all) enum HarnessV1StreamPart {
   HarnessStreamStart(
     warnings~ : Array[HarnessV1CallWarning],
-    model_id~ : String?
+    model_id~ : String?,
   )
   HarnessTextStart(id~ : String, harness_metadata~ : HarnessV1Metadata)
   HarnessTextDelta(
     id~ : String,
     delta~ : String,
-    harness_metadata~ : HarnessV1Metadata
+    harness_metadata~ : HarnessV1Metadata,
   )
   HarnessTextEnd(id~ : String, harness_metadata~ : HarnessV1Metadata)
   HarnessReasoningStart(id~ : String, harness_metadata~ : HarnessV1Metadata)
   HarnessReasoningDelta(
     id~ : String,
     delta~ : String,
-    harness_metadata~ : HarnessV1Metadata
+    harness_metadata~ : HarnessV1Metadata,
   )
   HarnessReasoningEnd(id~ : String, harness_metadata~ : HarnessV1Metadata)
   HarnessToolInputStart(
@@ -95,41 +95,41 @@ pub(all) enum HarnessV1StreamPart {
     provider_executed~ : Bool?,
     dynamic~ : Bool?,
     title~ : String?,
-    provider_metadata~ : HarnessV1Metadata
+    provider_metadata~ : HarnessV1Metadata,
   )
   HarnessToolInputDelta(
     id~ : String,
     delta~ : String,
-    provider_metadata~ : HarnessV1Metadata
+    provider_metadata~ : HarnessV1Metadata,
   )
   HarnessToolInputEnd(id~ : String, provider_metadata~ : HarnessV1Metadata)
   HarnessToolCall(
     call~ : @provider.LanguageModelV4ToolCall,
-    native_name~ : String?
+    native_name~ : String?,
   )
   HarnessToolApprovalRequest(@provider.LanguageModelV4ToolApprovalRequest)
   HarnessToolResult(@provider.LanguageModelV4ToolResult)
   HarnessFinishStep(
     finish_reason~ : @provider.LanguageModelV4FinishReason,
     usage~ : @provider.LanguageModelV4Usage,
-    harness_metadata~ : HarnessV1Metadata
+    harness_metadata~ : HarnessV1Metadata,
   )
   HarnessFinish(
     finish_reason~ : @provider.LanguageModelV4FinishReason,
     total_usage~ : @provider.LanguageModelV4Usage,
-    harness_metadata~ : HarnessV1Metadata
+    harness_metadata~ : HarnessV1Metadata,
   )
   HarnessFileChange(
     event~ : HarnessV1FileChangeKind,
     path~ : String,
-    harness_metadata~ : HarnessV1Metadata
+    harness_metadata~ : HarnessV1Metadata,
   )
   HarnessCompaction(
     trigger~ : HarnessV1CompactionTrigger,
     summary~ : String,
     tokens_before~ : Int32?,
     tokens_after~ : Int32?,
-    harness_metadata~ : HarnessV1Metadata
+    harness_metadata~ : HarnessV1Metadata,
   )
   HarnessStreamError(error~ : Json)
   HarnessRaw(raw_value~ : Json)
@@ -192,7 +192,7 @@ pub fn HarnessV1StreamPart::to_provider_stream_part(
       provider_executed~,
       dynamic~,
       title~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       Some(
         @provider.V4ToolInputStart(

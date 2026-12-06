@@ -61,17 +61,17 @@ pub(all) enum HarnessV1BridgeCommand {
     model~ : String?,
     permission_mode~ : HarnessV1PermissionMode?,
     tool_filtering~ : HarnessV1BuiltinToolFiltering?,
-    extension~ : Map[String, Json]
+    extension~ : Map[String, Json],
   )
   HarnessBridgeToolResult(
     tool_call_id~ : String,
     output~ : Json,
-    is_error~ : Bool
+    is_error~ : Bool,
   )
   HarnessBridgeToolApproval(
     approval_id~ : String,
     approved~ : Bool,
-    reason~ : String?
+    reason~ : String?,
   )
   HarnessBridgeUserMessage(String)
   HarnessBridgeAbort
@@ -91,7 +91,7 @@ pub fn HarnessV1BridgeCommand::to_json(self : HarnessV1BridgeCommand) -> Json {
       model~,
       permission_mode~,
       tool_filtering~,
-      extension~
+      extension~,
     ) => {
       let fields : Map[String, Json] = Map([
         ("type", Json::string("start")),
@@ -192,7 +192,7 @@ pub(all) enum HarnessV1BridgeOutboundFrame {
     seq~ : Int32?,
     source~ : String,
     stream~ : String,
-    line~ : String
+    line~ : String,
   )
   HarnessBridgeDebugEvent(
     seq~ : Int32?,
@@ -200,7 +200,7 @@ pub(all) enum HarnessV1BridgeOutboundFrame {
     subsystem~ : String,
     message~ : String,
     attrs~ : Json?,
-    error~ : Json?
+    error~ : Json?,
   )
   HarnessBridgeReady(port~ : Int32)
 }
@@ -774,7 +774,7 @@ pub async fn HarnessV1BridgeState::consume(
             subsystem~,
             message~,
             attrs~,
-            error~
+            error~,
           ) => {
             self.report_diagnostic(HarnessV1Diagnostic::{
               level,

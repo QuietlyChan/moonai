@@ -198,7 +198,7 @@ async test "ByteDance video polls and preserves task metadata" {
     result.videos[0]
     is @provider.VideoV4Url(
       url="https://cdn.test/video.mp4",
-      media_type="video/mp4"
+      media_type="video/mp4",
     ),
   )
   json_inspect(result.provider_metadata, content={

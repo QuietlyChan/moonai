@@ -99,7 +99,7 @@ test "native V4 request converts prompt without ChatCallOptions" {
     prepared.warnings[1]
     is @provider.Compatibility(
       feature="reasoning",
-      details="reasoning \"minimal\" is not directly supported by this model. mapped to effort \"low\"."
+      details="reasoning \"minimal\" is not directly supported by this model. mapped to effort \"low\".",
     ),
   )
 }

@@ -259,7 +259,7 @@ test "compatible options merge raw and camel-case provider namespaces" {
       warning
       is @provider.Deprecated(
         setting="providerOptions key 'test-provider'",
-        message="Use 'testProvider' instead."
+        message="Use 'testProvider' instead.",
       )
     }),
   )
@@ -285,7 +285,7 @@ test "compatible deprecated generic namespace uses AI SDK warning text" {
       warning
       is @provider.Deprecated(
         setting="providerOptions key 'openai-compatible'",
-        message="Use 'openaiCompatible' instead."
+        message="Use 'openaiCompatible' instead.",
       )
     }),
   )

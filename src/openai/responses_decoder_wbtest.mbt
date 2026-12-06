@@ -586,7 +586,7 @@ test "official OpenAI Responses preserves text annotations in provider metadata"
   }
   match response.content[1] {
     @provider.GeneratedSourceOutput(
-      @provider.GeneratedDocumentSource(provider_metadata~, ..)
+      @provider.GeneratedDocumentSource(provider_metadata~, ..),
     ) =>
       json_inspect(provider_metadata, content={
         "openai": { "type": "file_citation", "fileId": "file_1", "index": 4 },

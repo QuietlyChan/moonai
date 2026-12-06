@@ -228,7 +228,7 @@ async test "OpenAI realtime transcription streams normalized events" {
         warnings[0]
         is @provider.Warning::Unsupported(
           feature="providerOptions.openai.prompt",
-          details=_
+          details=_,
         ),
       )
     }
@@ -240,7 +240,7 @@ async test "OpenAI realtime transcription streams normalized events" {
     is @provider.TranscriptionDelta(
       id=Some("item-1"),
       delta="hello ",
-      provider_metadata=_
+      provider_metadata=_,
     ),
   )
   assert_true(events[3] is @provider.TranscriptionRaw(_))
@@ -296,7 +296,7 @@ async test "OpenAI realtime transcription retains structured stream errors" {
           error.message == "rate limited" &&
           error.data
           is Some(
-            { "type": "error", "error": { "code": "rate_limit", .. }, .. }
+            { "type": "error", "error": { "code": "rate_limit", .. }, .. },
           )
         _ => false
       }

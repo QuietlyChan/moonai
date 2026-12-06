@@ -80,7 +80,7 @@ test "Alibaba V4 counts overridden cache markers like AI SDK" {
   assert_true(
     conversion.warnings[0]
     is @provider.Other(
-      message="Max breakpoint limit exceeded. Only the last 4 cache markers will take effect."
+      message="Max breakpoint limit exceeded. Only the last 4 cache markers will take effect.",
     ),
   )
 }

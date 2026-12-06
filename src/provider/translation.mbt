@@ -77,22 +77,22 @@ pub(all) enum SpeechTranslationStreamEvent {
   SpeechTranslationAudio(
     id~ : String?,
     audio~ : SpeechAudioData,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationOutputTextDelta(
     id~ : String?,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationOutputTextFinal(
     id~ : String?,
     text~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationSourceTranscriptDelta(
     id~ : String?,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationSourceTranscriptPartial(
     id~ : String?,
@@ -100,7 +100,7 @@ pub(all) enum SpeechTranslationStreamEvent {
     start_second~ : Double?,
     end_second~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationSourceTranscriptFinal(
     id~ : String?,
@@ -108,7 +108,7 @@ pub(all) enum SpeechTranslationStreamEvent {
     start_second~ : Double?,
     end_second~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationResponseMetadata(ResponseMetadata)
   SpeechTranslationFinish(
@@ -116,7 +116,7 @@ pub(all) enum SpeechTranslationStreamEvent {
     output_text~ : String,
     duration_seconds~ : Double?,
     usage~ : SpeechTranslationUsage?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationRaw(Json)
   SpeechTranslationStreamError(String)

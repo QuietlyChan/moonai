@@ -469,7 +469,7 @@ fn openai_responses_v4_tool_result_content_part(
       data~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       match data {
         @provider.V4FileReference(_) | @provider.V4FileText(_) => {

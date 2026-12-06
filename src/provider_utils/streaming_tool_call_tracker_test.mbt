@@ -53,7 +53,7 @@ test "streaming tool call tracker accumulates interleaved calls until flush" {
         name: "get_weather",
         arguments: "{\"city\":\"Hangzhou\"}",
         ..
-      }
+      },
     ),
   )
   assert_eq(tracker.calls(), [
@@ -111,7 +111,7 @@ test "streaming tool call tracker emits V4 lifecycle parts directly" {
         tool_name: "lookup",
         input: "{\"city\":\"Hangzhou\"}",
         ..
-      }
+      },
     ),
   )
 }
@@ -355,7 +355,7 @@ test "streaming tool call tracker carries first-delta provider metadata" {
       {
         provider_metadata: { "google": { "thoughtSignature": "sig-1", .. }, .. },
         ..
-      }
+      },
     ),
   )
 }
@@ -391,7 +391,7 @@ test "streaming tool call tracker extracts and builds provider metadata" {
       {
         provider_metadata: { "google": { "thoughtSignature": "sig-1", .. }, .. },
         ..
-      }
+      },
     ),
   )
   let _ = tracker.calls()

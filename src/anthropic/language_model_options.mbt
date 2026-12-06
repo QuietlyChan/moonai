@@ -407,7 +407,7 @@ pub(all) enum AnthropicContainerSkill {
   AnthropicBuiltInSkill(skill_id~ : String, version~ : String?)
   AnthropicCustomSkill(
     provider_reference~ : @provider.ProviderReference,
-    version~ : String?
+    version~ : String?,
   )
 }
 
@@ -811,13 +811,13 @@ pub(all) enum AnthropicContextManagementEdit {
     keep~ : AnthropicToolUseKeep?,
     clear_at_least~ : AnthropicInputTokenClearAtLeast?,
     clear_tool_inputs~ : Bool?,
-    exclude_tools~ : Array[String]
+    exclude_tools~ : Array[String],
   )
   AnthropicClearThinking(keep~ : AnthropicThinkingKeep?)
   AnthropicCompactContext(
     trigger~ : AnthropicCompactionTrigger?,
     pause_after_compaction~ : Bool?,
-    instructions~ : String?
+    instructions~ : String?,
   )
 }
 
@@ -867,7 +867,7 @@ fn AnthropicContextManagementEdit::to_json(
       keep~,
       clear_at_least~,
       clear_tool_inputs~,
-      exclude_tools~
+      exclude_tools~,
     ) =>
       Json::object(
         Map(

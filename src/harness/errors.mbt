@@ -12,7 +12,7 @@ pub(all) suberror HarnessCapabilityUnsupportedError {
   HarnessCapabilityUnsupportedError(
     message~ : String,
     harness_id~ : String?,
-    cause~ : String?
+    cause~ : String?,
   )
 }
 

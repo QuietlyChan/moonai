@@ -83,7 +83,7 @@ pub(all) enum LanguageModelContentPart {
   FileReference(
     reference~ : ProviderReference,
     media_type~ : String,
-    filename~ : String
+    filename~ : String,
   )
   Reasoning(String)
   ReasoningFileUrl(url~ : String, media_type~ : String)
@@ -99,7 +99,7 @@ pub(all) enum LanguageModelContentPart {
   /// Nested wrappers are normalized by `with_provider_options`.
   ProviderOptions(
     part~ : LanguageModelContentPart,
-    options~ : Map[String, Json]
+    options~ : Map[String, Json],
   )
 }
 

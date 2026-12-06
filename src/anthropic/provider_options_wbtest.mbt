@@ -121,7 +121,7 @@ test "Anthropic reasoning uses shared AI SDK effort mapping diagnostics" {
       warning
       is @provider.Compatibility(
         feature="reasoning",
-        details="reasoning \"minimal\" is not directly supported by this model. mapped to effort \"low\"."
+        details="reasoning \"minimal\" is not directly supported by this model. mapped to effort \"low\".",
       )
     }),
   )
@@ -140,7 +140,7 @@ test "Anthropic reasoning uses shared AI SDK effort mapping diagnostics" {
       warning
       is @provider.Compatibility(
         feature="reasoning",
-        details="reasoning \"xhigh\" is not directly supported by this model. mapped to effort \"max\"."
+        details="reasoning \"xhigh\" is not directly supported by this model. mapped to effort \"max\".",
       )
     }),
   )

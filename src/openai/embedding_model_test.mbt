@@ -12,7 +12,7 @@ async test "OpenAI embedding rejects a direct call above its batch limit" {
       provider~,
       model_id~,
       max_embeddings_per_call~,
-      values=provided_values
+      values=provided_values,
     ) => {
       assert_eq(provider, "openai.embedding")
       assert_eq(model_id, "text-embedding-3-small")

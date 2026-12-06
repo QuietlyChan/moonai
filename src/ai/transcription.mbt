@@ -80,7 +80,7 @@ pub async fn stream_transcribe(
           segments~,
           language~,
           duration_in_seconds~,
-          provider_metadata=metadata
+          provider_metadata=metadata,
         ) => {
           final_text.val = Some(text)
           final_segments.val = segments

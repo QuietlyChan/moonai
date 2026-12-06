@@ -61,7 +61,7 @@ fn prodia_image_job_config(
         match part.to_owned().trim().to_owned() {
           text =>
             try {
-              let number = @string.parse_int64(text, base=10)
+              let number = @string.parse_int64(text, radix=10)
               parsed.push(Json::number(number.to_double()))
             } catch {
               _ => {

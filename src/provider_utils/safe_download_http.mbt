@@ -135,7 +135,7 @@ async fn SafeDownloadConnection::read_exactly(
   url : String,
   length : Int32,
 ) -> Bytes {
-  let output = @buffer.Buffer(size_hint=length)
+  let output = @buffer.Buffer(capacity=length)
   let mut remaining = length
   while remaining > 0 {
     let available = self.available()
@@ -146,7 +146,7 @@ async fn SafeDownloadConnection::read_exactly(
       continue
     }
     let count = @cmp.minimum(available, remaining)
-    output.write_bytes(self.buffered[self.offset:self.offset + count])
+    output.write_bytesview(self.buffered[self.offset:self.offset + count])
     self.offset = self.offset + count
     remaining = remaining - count
   }
@@ -167,7 +167,7 @@ fn write_safe_download_body_chunk(
       "Download of \{url} exceeded maximum size of \{max_bytes} bytes.",
     )
   }
-  output.write_bytes(data)
+  output.write_bytesview(data)
 }
 
 ///|

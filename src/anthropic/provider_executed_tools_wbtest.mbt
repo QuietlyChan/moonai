@@ -615,7 +615,7 @@ test "Anthropic V4 maps every code execution result family to native blocks" {
           ..
         },
         ..
-      }
+      },
     ),
   )
   let bash = @provider.LanguageModelV4ToolResultPart::json(
@@ -636,7 +636,7 @@ test "Anthropic V4 maps every code execution result family to native blocks" {
         "type": "bash_code_execution_tool_result",
         "tool_use_id": "code-bash",
         ..
-      }
+      },
     ),
   )
   let editor = @provider.LanguageModelV4ToolResultPart::json(
@@ -654,7 +654,7 @@ test "Anthropic V4 maps every code execution result family to native blocks" {
         "type": "text_editor_code_execution_tool_result",
         "tool_use_id": "code-editor",
         ..
-      }
+      },
     ),
   )
   let legacy_error = @provider.LanguageModelV4ToolResultPart::error_json(
@@ -676,7 +676,7 @@ test "Anthropic V4 maps every code execution result family to native blocks" {
           ..
         },
         ..
-      }
+      },
     ),
   )
   let text_error = @provider.LanguageModelV4ToolResultPart::error_text(
@@ -691,7 +691,7 @@ test "Anthropic V4 maps every code execution result family to native blocks" {
         "type": "bash_code_execution_tool_result",
         "content": { "error_code": "unknown", .. },
         ..
-      }
+      },
     ),
   )
   let unsupported = @provider.LanguageModelV4ToolResultPart::text(
@@ -745,7 +745,7 @@ test "Anthropic V4 maps web and tool-search provider results and errors" {
           ..
         },
         ..
-      }
+      },
     ),
   )
   let fetch_error = @provider.LanguageModelV4ToolResultPart::error_json(
@@ -763,7 +763,7 @@ test "Anthropic V4 maps web and tool-search provider results and errors" {
           ..
         },
         ..
-      }
+      },
     ),
   )
   let search = @provider.LanguageModelV4ToolResultPart::json(
@@ -792,7 +792,7 @@ test "Anthropic V4 maps web and tool-search provider results and errors" {
           },
         ],
         ..
-      }
+      },
     ),
   )
   let search_error = @provider.LanguageModelV4ToolResultPart::error_json(
@@ -810,7 +810,7 @@ test "Anthropic V4 maps web and tool-search provider results and errors" {
           ..
         },
         ..
-      }
+      },
     ),
   )
   let tool_search = @provider.LanguageModelV4ToolResultPart::json(
@@ -832,7 +832,7 @@ test "Anthropic V4 maps web and tool-search provider results and errors" {
           ..
         },
         ..
-      }
+      },
     ),
   )
   let unsupported = @provider.LanguageModelV4ToolResultPart::error_text(

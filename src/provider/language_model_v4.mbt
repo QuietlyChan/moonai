@@ -149,14 +149,14 @@ pub(all) enum LanguageModelV4StreamPart {
   V4TextDelta(
     id~ : String,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   V4TextEnd(id~ : String, provider_metadata~ : Map[String, Json])
   V4ReasoningStart(id~ : String, provider_metadata~ : Map[String, Json])
   V4ReasoningDelta(
     id~ : String,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   V4ReasoningEnd(id~ : String, provider_metadata~ : Map[String, Json])
   V4ToolInputStart(
@@ -165,12 +165,12 @@ pub(all) enum LanguageModelV4StreamPart {
     provider_executed~ : Bool,
     dynamic~ : Bool,
     title~ : String?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   V4ToolInputDelta(
     id~ : String,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   V4ToolInputEnd(id~ : String, provider_metadata~ : Map[String, Json])
   V4ToolCallReady(LanguageModelV4ToolCall)
@@ -184,7 +184,7 @@ pub(all) enum LanguageModelV4StreamPart {
   V4Finish(
     usage~ : LanguageModelV4Usage,
     reason~ : LanguageModelV4FinishReason,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   V4Raw(Json)
   V4Error(StreamErrorInfo)

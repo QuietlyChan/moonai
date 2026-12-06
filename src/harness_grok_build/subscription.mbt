@@ -39,12 +39,12 @@ pub fn grok_normalize_expires_at(value : Json) -> Int64? {
       // Accept the compact "YYYY-MM-DDTHH:mm:ssZ" form used by the CLI.
       let trimmed = text.trim().to_owned()
       try {
-        let year = @string.parse_int64(trimmed[0:4].to_owned(), base=10)
-        let month = @string.parse_int64(trimmed[5:7].to_owned(), base=10)
-        let day = @string.parse_int64(trimmed[8:10].to_owned(), base=10)
-        let hour = @string.parse_int64(trimmed[11:13].to_owned(), base=10)
-        let minute = @string.parse_int64(trimmed[14:16].to_owned(), base=10)
-        let second = @string.parse_int64(trimmed[17:19].to_owned(), base=10)
+        let year = @string.parse_int64(trimmed[0:4].to_owned(), radix=10)
+        let month = @string.parse_int64(trimmed[5:7].to_owned(), radix=10)
+        let day = @string.parse_int64(trimmed[8:10].to_owned(), radix=10)
+        let hour = @string.parse_int64(trimmed[11:13].to_owned(), radix=10)
+        let minute = @string.parse_int64(trimmed[14:16].to_owned(), radix=10)
+        let second = @string.parse_int64(trimmed[17:19].to_owned(), radix=10)
         let days = grok_days_from_civil(
           year.to_int(),
           month.to_int(),

@@ -103,7 +103,7 @@ fn alibaba_v4_content_part_json(
       data~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       Map(
         [

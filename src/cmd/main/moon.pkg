@@ -2,7 +2,6 @@ import {
   "QuietlyChan/moonai/ai",
   "QuietlyChan/moonai/openai",
   "QuietlyChan/moonai/provider",
-  "moonbitlang/async",
   "moonbitlang/async/stdio",
   "moonbitlang/core/env",
 }

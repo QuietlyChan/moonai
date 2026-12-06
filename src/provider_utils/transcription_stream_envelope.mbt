@@ -534,7 +534,7 @@ fn transcription_stream_part_to_json(
       start_second~,
       duration_in_seconds~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) => {
       let fields : Map[String, Json] = Map([
         ("type", Json::string("transcript-partial")),
@@ -553,7 +553,7 @@ fn transcription_stream_part_to_json(
       start_second~,
       end_second~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) => {
       let fields : Map[String, Json] = Map([
         ("type", Json::string("transcript-final")),
@@ -586,7 +586,7 @@ fn transcription_stream_part_to_json(
       segments~,
       language~,
       duration_in_seconds~,
-      provider_metadata~
+      provider_metadata~,
     ) => {
       let fields : Map[String, Json] = Map([
         ("type", Json::string("finish")),

@@ -16,7 +16,7 @@ pub(all) enum OutputSpec {
     name~ : String?,
     description~ : String?,
     min_items~ : Int32?,
-    max_items~ : Int32?
+    max_items~ : Int32?,
   )
 }
 

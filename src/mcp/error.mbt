@@ -9,7 +9,7 @@ pub(all) suberror MCPClientError {
     status_code~ : Int32?,
     url~ : String?,
     response_body~ : String?,
-    cause~ : String?
+    cause~ : String?,
   )
 }
 

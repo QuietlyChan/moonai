@@ -3,7 +3,6 @@ import {
   "QuietlyChan/moonai/ai/model",
   "QuietlyChan/moonai/provider",
   "QuietlyChan/moonai-examples/shared",
-  "moonbitlang/async",
   "moonbitlang/core/debug",
 }
 

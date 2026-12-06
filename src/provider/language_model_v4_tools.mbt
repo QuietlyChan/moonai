@@ -134,7 +134,7 @@ pub fn LanguageModelV4Tool::from_tool_definition(
       input_schema~,
       input_examples~,
       strict~,
-      provider_options~
+      provider_options~,
     ) =>
       LanguageModelV4Tool::V4FunctionTool({
         name,

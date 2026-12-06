@@ -203,10 +203,10 @@ fn anthropic_response_web_fetch_error(value : Json, path : String) -> String? {
             "media_type": "application/pdf",
             "data": String(_),
             ..
-          }
+          },
         ) => None
         Some(
-          { "type": "text", "media_type": "text/plain", "data": String(_), .. }
+          { "type": "text", "media_type": "text/plain", "data": String(_), .. },
         ) => None
         _ =>
           anthropic_response_field_error(

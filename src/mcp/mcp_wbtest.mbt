@@ -28,7 +28,7 @@ test "JSON-RPC validation distinguishes requests, notifications, and errors" {
     })
     is JSONRPCError(
       id=Some(JSONRPCStringId("call-1")),
-      error={ code: -32602, .. }
+      error={ code: -32602, .. },
     ),
   )
   // Error frames without an id are valid server-level failures.

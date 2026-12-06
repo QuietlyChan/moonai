@@ -71,7 +71,7 @@ test "V4 prompt filters AI-layer approval requests and local approvals" {
     is V4ToolMessage(
       content=[
         V4PromptToolApprovalResponse(
-          { approval_id: "approval-2", approved: false, .. }
+          { approval_id: "approval-2", approved: false, .. },
         ),
       ],
       ..
@@ -118,7 +118,7 @@ test "V4 prompt raw file bytes lower to Base64 only at the legacy boundary" {
     is FileData(
       data="UERGREFUQQ==",
       media_type="application/pdf",
-      filename="report.pdf"
+      filename="report.pdf",
     ),
   )
   match legacy[1].parts[0] {

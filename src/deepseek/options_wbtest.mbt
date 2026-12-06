@@ -40,7 +40,7 @@ test "DeepSeek reports lossy top-level reasoning mappings" {
       warning
       is @provider.Compatibility(
         feature="reasoning",
-        details="reasoning \"minimal\" is not directly supported by this model. mapped to effort \"low\"."
+        details="reasoning \"minimal\" is not directly supported by this model. mapped to effort \"low\".",
       )
     }),
   )
@@ -61,7 +61,7 @@ test "DeepSeek reports lossy top-level reasoning mappings" {
       warning
       is @provider.Compatibility(
         feature="reasoning",
-        details="reasoning \"xhigh\" is not directly supported by this model. mapped to effort \"max\"."
+        details="reasoning \"xhigh\" is not directly supported by this model. mapped to effort \"max\".",
       )
     }),
   )

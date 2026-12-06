@@ -300,7 +300,7 @@ test "Anthropic strict-tool warning matches AI SDK" {
       warning
       is @provider.Unsupported(
         feature="strict",
-        details="Tool 'lookup' has strict: true, but strict mode is not supported by this provider. The strict property will be ignored."
+        details="Tool 'lookup' has strict: true, but strict mode is not supported by this provider. The strict property will be ignored.",
       )
     }),
   )

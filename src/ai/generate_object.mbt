@@ -35,7 +35,7 @@ pub suberror NoObjectGeneratedError {
     message~ : String,
     text~ : String?,
     response~ : GenerateTextResult,
-    failure~ : ObjectGenerationFailure
+    failure~ : ObjectGenerationFailure,
   )
 }
 

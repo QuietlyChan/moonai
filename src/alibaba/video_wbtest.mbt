@@ -472,7 +472,7 @@ async test "Alibaba video V4 owns binary input and polling result conversion" {
     result.videos[0]
     is @provider.VideoV4Url(
       url="https://example.com/v4.mp4",
-      media_type="video/mp4"
+      media_type="video/mp4",
     ),
   )
   assert_eq(result.response.unwrap().model_id, Some("wan2.6-i2v"))

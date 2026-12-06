@@ -253,7 +253,7 @@ test "official OpenAI code interpreter streams escaped code once" {
     added[1]
     is @provider.ToolInputDelta(
       id="ci_1",
-      delta="{\"containerId\":\"cn\\\"1\",\"code\":\""
+      delta="{\"containerId\":\"cn\\\"1\",\"code\":\"",
     ),
   )
   let code_delta = hosted.observe({
@@ -727,7 +727,7 @@ test "official OpenAI stream pairs hosted tool search output with its call" {
     added[0]
     is @provider.ToolInputStart(
       id="hosted-search-item",
-      tool_name="tool_search"
+      tool_name="tool_search",
     ),
   )
   let done = hosted.observe({

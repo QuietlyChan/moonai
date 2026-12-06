@@ -122,7 +122,7 @@ test "cohere citations preserve document metadata and skip tool-only sources" {
           ..
         },
         ..
-      )
+      ),
     ),
   )
 }

@@ -744,7 +744,7 @@ fn anthropic_tool_provider_metadata(
 
 ///|
 fn anthropic_snake_to_camel(value : String) -> String {
-  let result = StringBuilder(size_hint=value.length())
+  let result = StringBuilder(capacity=value.length())
   let mut capitalize = false
   for character in value {
     if character == '_' {

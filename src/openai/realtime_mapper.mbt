@@ -54,7 +54,7 @@ fn openai_realtime_turn_detection(
     @provider.RealtimeServerVad(
       threshold~,
       silence_duration_ms~,
-      prefix_padding_ms~
+      prefix_padding_ms~,
     ) => {
       let fields : Map[String, Json] = Map([
         ("type", Json::string("server_vad")),
@@ -73,7 +73,7 @@ fn openai_realtime_turn_detection(
     @provider.RealtimeSemanticVad(
       threshold~,
       silence_duration_ms~,
-      prefix_padding_ms~
+      prefix_padding_ms~,
     ) => {
       let fields : Map[String, Json] = Map([
         ("type", Json::string("semantic_vad")),
@@ -213,7 +213,7 @@ fn serialize_openai_realtime_client_event(
     @provider.RealtimeConversationItemTruncate(
       item_id~,
       content_index~,
-      audio_end_ms~
+      audio_end_ms~,
     ) =>
       {
         "type": "conversation.item.truncate",

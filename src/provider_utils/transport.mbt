@@ -35,7 +35,7 @@ pub(all) suberror SseProviderError {
     message~ : String,
     status_code~ : Int32,
     response_body~ : String,
-    is_retryable~ : Bool
+    is_retryable~ : Bool,
   )
 }
 

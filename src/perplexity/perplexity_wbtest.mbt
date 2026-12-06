@@ -360,7 +360,7 @@ test "Perplexity Agent response preserves text, deduplicates sources and maps us
   assert_true(
     decoded.content[1]
     is @provider.V4SourceOutput(
-      @provider.V4UrlSource(id="7", title=Some("Example source"), ..)
+      @provider.V4UrlSource(id="7", title=Some("Example source"), ..),
     ),
   )
   assert_eq(decoded.finish_reason.unified, @provider.V4FinishStop)
@@ -405,7 +405,7 @@ test "Perplexity Agent function calls determine tool-call finish reason" {
         tool_name: "lookup",
         input: "{\"q\":\"moon\"}",
         ..
-      }
+      },
     ),
   )
 }

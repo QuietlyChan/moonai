@@ -165,7 +165,7 @@ async test "buffered invalid JSON retains API call diagnostics" {
       response_body~,
       is_retryable~,
       data~,
-      cause~
+      cause~,
     ) => {
       assert_eq(message, "Invalid JSON response")
       assert_eq(url, "https://example.test/v1/generate")
@@ -334,7 +334,7 @@ async test "failed JSON response handlers preserve API call diagnostics" {
       response_body~,
       is_retryable~,
       data~,
-      cause~
+      cause~,
     ) => {
       assert_eq(message, "Failed to process error response")
       assert_eq(url, "https://example.test/v1/generate")
@@ -616,7 +616,7 @@ async test "SSE failed-response handlers preserve stream diagnostics" {
       response_body~,
       is_retryable~,
       data~,
-      cause~
+      cause~,
     ) => {
       assert_eq(message, "Failed to process error response")
       assert_eq(url, "https://example.test/v1/stream")
@@ -1244,7 +1244,7 @@ async test "buffered transport failures retry then become API call errors" {
       response_body~,
       is_retryable~,
       data~,
-      cause~
+      cause~,
     ) => {
       assert_true(message.contains("Cannot connect to API"))
       assert_true(message.contains("dial refused"))

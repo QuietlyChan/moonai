@@ -154,7 +154,7 @@ test "Anthropic V4 request reports unsupported prompt parts as warnings" {
     prepared.warnings.any(warning => {
       warning
       is @provider.Other(
-        message="sending reasoning content is disabled for this model"
+        message="sending reasoning content is disabled for this model",
       )
     }),
   )
@@ -203,7 +203,7 @@ test "Anthropic V4 drops initial tool changes with the AI SDK warning" {
     prepared.warnings.any(warning => {
       warning
       is @provider.Other(
-        message="tool changes on the initial system message are not supported by Anthropic. Configure the initial tool set via the tools option instead. The tool changes have been ignored."
+        message="tool changes on the initial system message are not supported by Anthropic. Configure the initial tool set via the tools option instead. The tool changes have been ignored.",
       )
     }),
   )
@@ -325,7 +325,7 @@ test "Anthropic V4 warns when JSON Tool mode overrides parallel tool use" {
       warning
       is @provider.Unsupported(
         feature="providerOptions.anthropic.disableParallelToolUse",
-        details=_
+        details=_,
       )
     }),
   )
@@ -532,7 +532,7 @@ test "Anthropic V4 shares the cache breakpoint limit across prompt and tools" {
       warning
       is @provider.Unsupported(
         feature="cacheControl breakpoint limit",
-        details="Maximum 4 cache breakpoints exceeded (found 5). This breakpoint will be ignored."
+        details="Maximum 4 cache breakpoints exceeded (found 5). This breakpoint will be ignored.",
       )
     }),
   )
@@ -586,7 +586,7 @@ test "Anthropic V4 rejects cache control on thinking blocks" {
       warning
       is @provider.Unsupported(
         feature="cache_control on non-cacheable context",
-        details="cache_control cannot be set on thinking block. It will be ignored."
+        details="cache_control cannot be set on thinking block. It will be ignored.",
       )
     }),
   )
@@ -595,7 +595,7 @@ test "Anthropic V4 rejects cache control on thinking blocks" {
       warning
       is @provider.Unsupported(
         feature="cache_control on non-cacheable context",
-        details="cache_control cannot be set on redacted thinking block. It will be ignored."
+        details="cache_control cannot be set on redacted thinking block. It will be ignored.",
       )
     }),
   )

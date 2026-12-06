@@ -191,7 +191,7 @@ pub(all) enum OpenAIShellNetworkPolicy {
   ShellNetworkDisabled
   ShellNetworkAllowlist(
     allowed_domains~ : Array[String],
-    domain_secrets~ : Array[OpenAIShellDomainSecret]?
+    domain_secrets~ : Array[OpenAIShellDomainSecret]?,
   )
 }
 
@@ -216,7 +216,7 @@ pub fn OpenAIShellNetworkPolicy::allowlist(
 pub(all) enum OpenAIShellSkill {
   ShellSkillReference(
     provider_reference~ : @provider.ProviderReference,
-    version~ : String?
+    version~ : String?,
   )
   ShellInlineSkill(name~ : String, description~ : String, data~ : String)
 }
@@ -267,7 +267,7 @@ pub(all) enum OpenAIShellEnvironment {
     file_ids~ : Array[String]?,
     memory_limit~ : OpenAIShellMemoryLimit?,
     network_policy~ : OpenAIShellNetworkPolicy?,
-    skills~ : Array[OpenAIShellSkill]?
+    skills~ : Array[OpenAIShellSkill]?,
   )
   ShellContainerReference(container_id~ : String)
   ShellLocal(skills~ : Array[OpenAILocalShellSkill]?)
@@ -448,7 +448,7 @@ fn OpenAIShellEnvironment::to_args_json(self : OpenAIShellEnvironment) -> Json {
 
 ///|
 fn openai_tool_key_to_snake(value : String) -> String {
-  let output = StringBuilder(size_hint=value.length() + 4)
+  let output = StringBuilder(capacity=value.length() + 4)
   for character in value {
     if character.is_ascii_uppercase() {
       output.write_char('_')

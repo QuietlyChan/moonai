@@ -7,7 +7,7 @@ pub(all) enum HarnessV1NetworkPolicy {
   HarnessNetworkCustom(
     allowed_hosts~ : Array[String],
     allowed_cidrs~ : Array[String],
-    denied_cidrs~ : Array[String]
+    denied_cidrs~ : Array[String],
   )
 }
 

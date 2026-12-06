@@ -95,7 +95,7 @@ test "xai agent tool factories and wire encoding" {
         "allowed_domains": ["example.com"],
         "enable_image_understanding": true,
         ..
-      }
+      },
     ),
   )
   let code = xai_code_execution_tool()

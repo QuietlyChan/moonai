@@ -270,7 +270,7 @@ fn rewrite_tool_result_content_part(
       url~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       match downloaded_assets.get(url) {
         Some(asset) => {
@@ -498,7 +498,7 @@ fn convert_model_tool_result_content_part(
       url~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       @provider.LanguageModelToolFileUrl(
         url~,
@@ -510,7 +510,7 @@ fn convert_model_tool_result_content_part(
       data~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       @provider.LanguageModelToolFileData(
         data~,
@@ -522,7 +522,7 @@ fn convert_model_tool_result_content_part(
       reference~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       @provider.LanguageModelToolFileReference(
         reference~,

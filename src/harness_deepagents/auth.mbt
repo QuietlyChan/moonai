@@ -5,7 +5,7 @@ pub(all) enum DeepAgentsAuthOptions {
   DeepAgentsAnthropicAuth(
     api_key~ : String?,
     auth_token~ : String?,
-    base_url~ : String?
+    base_url~ : String?,
   )
   DeepAgentsGatewayAuth(api_key~ : String?, base_url~ : String?)
 }

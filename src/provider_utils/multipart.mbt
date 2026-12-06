@@ -254,7 +254,7 @@ pub fn encode_multipart_form_data(
         let content_type = "Content-Type: \{media_type}\r\n\r\n"
         write_multipart_string(body, disposition)
         write_multipart_string(body, content_type)
-        body.write_bytes(data)
+        body.write_bytesview(data)
         write_multipart_string(body, "\r\n")
         diagnostic.write_string(disposition)
         diagnostic.write_string(content_type)
@@ -289,13 +289,13 @@ pub(all) enum MultipartFieldPlan {
     name~ : String,
     filename~ : String,
     media_type~ : String,
-    data~ : Bytes
+    data~ : Bytes,
   )
   MultipartPlanStream(
     name~ : String,
     filename~ : String,
     media_type~ : String,
-    stream~ : &@provider.UploadByteStream
+    stream~ : &@provider.UploadByteStream,
   )
 }
 
@@ -348,7 +348,7 @@ fn multipart_plan_field_parts(
       let content_type = "Content-Type: \{media_type}\r\n\r\n"
       write_multipart_string(buffer, disposition)
       write_multipart_string(buffer, content_type)
-      buffer.write_bytes(data)
+      buffer.write_bytesview(data)
       write_multipart_string(buffer, "\r\n")
       diagnostic.write_string(disposition)
       diagnostic.write_string(content_type)

@@ -80,7 +80,7 @@ async test "OpenAI-compatible embedding enforces its configured batch limit" {
       provider~,
       model_id~,
       max_embeddings_per_call~,
-      values~
+      values~,
     ) => {
       assert_eq(provider, "local-test.embedding")
       assert_eq(model_id, "embedding-model")

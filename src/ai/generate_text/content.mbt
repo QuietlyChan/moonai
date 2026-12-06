@@ -28,7 +28,7 @@ fn copy_v4_source(
       media_type~,
       title~,
       filename~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       @provider.V4DocumentSource(
         id~,

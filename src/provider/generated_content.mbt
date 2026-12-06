@@ -39,14 +39,14 @@ pub(all) enum GeneratedSource {
     id~ : String,
     url~ : String,
     title~ : String?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   GeneratedDocumentSource(
     id~ : String,
     media_type~ : String,
     title~ : String,
     filename~ : String?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
 }
 

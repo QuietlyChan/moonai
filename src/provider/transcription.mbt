@@ -108,7 +108,7 @@ pub(all) enum TranscriptionStreamEvent {
   TranscriptionDelta(
     id~ : String?,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionPartial(
     id~ : String?,
@@ -116,7 +116,7 @@ pub(all) enum TranscriptionStreamEvent {
     start_second~ : Double?,
     duration_seconds~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionFinal(
     id~ : String?,
@@ -124,7 +124,7 @@ pub(all) enum TranscriptionStreamEvent {
     start_second~ : Double?,
     end_second~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionResponseMetadata(ResponseMetadata)
   TranscriptionFinish(
@@ -132,7 +132,7 @@ pub(all) enum TranscriptionStreamEvent {
     segments~ : Array[TranscriptionSegment],
     language~ : String?,
     duration_seconds~ : Double?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   TranscriptionRaw(Json)
   TranscriptionStreamError(StreamErrorInfo)

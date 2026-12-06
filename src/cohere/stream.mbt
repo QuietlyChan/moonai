@@ -138,7 +138,7 @@ fn CohereStreamDecoder::decode_data(
     let index = cohere_stream_index(fields)
     match delta {
       Some(
-        { "message": { "content": { "thinking": String(text), .. }, .. }, .. } as _pattern
+        { "message": { "content": { "thinking": String(text), .. }, .. }, .. } as _pattern,
       ) => {
         ignore(_pattern)
         events.push(
@@ -221,7 +221,7 @@ fn CohereStreamDecoder::decode_data(
               ..
             },
             ..
-          }
+          },
         ),
       ) => {
         builder.write_string(args_delta)

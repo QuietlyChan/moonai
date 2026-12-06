@@ -111,22 +111,22 @@ pub(all) enum SpeechTranslationModelV4StreamPart {
   SpeechTranslationV4Audio(
     id~ : String?,
     audio~ : SpeechAudioData,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationV4OutputTextDelta(
     id~ : String?,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationV4OutputTextFinal(
     id~ : String?,
     text~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationV4SourceTranscriptDelta(
     id~ : String?,
     delta~ : String,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationV4SourceTranscriptPartial(
     id~ : String?,
@@ -134,7 +134,7 @@ pub(all) enum SpeechTranslationModelV4StreamPart {
     start_second~ : Double?,
     end_second~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationV4SourceTranscriptFinal(
     id~ : String?,
@@ -142,7 +142,7 @@ pub(all) enum SpeechTranslationModelV4StreamPart {
     start_second~ : Double?,
     end_second~ : Double?,
     channel_index~ : Int32?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationV4ResponseMetadata(ResponseMetadata)
   SpeechTranslationV4Finish(
@@ -150,7 +150,7 @@ pub(all) enum SpeechTranslationModelV4StreamPart {
     output_text~ : String,
     duration_in_seconds~ : Double?,
     usage~ : SpeechTranslationModelV4Usage?,
-    provider_metadata~ : Map[String, Json]
+    provider_metadata~ : Map[String, Json],
   )
   SpeechTranslationV4Raw(Json)
   SpeechTranslationV4Error(String)
@@ -178,7 +178,7 @@ pub fn SpeechTranslationModelV4StreamPart::from_stream_event(
       start_second~,
       end_second~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       SpeechTranslationV4SourceTranscriptPartial(
         id~,
@@ -194,7 +194,7 @@ pub fn SpeechTranslationModelV4StreamPart::from_stream_event(
       start_second~,
       end_second~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       SpeechTranslationV4SourceTranscriptFinal(
         id~,
@@ -211,7 +211,7 @@ pub fn SpeechTranslationModelV4StreamPart::from_stream_event(
       output_text~,
       duration_seconds~,
       usage~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       SpeechTranslationV4Finish(
         source_text~,
@@ -259,7 +259,7 @@ pub fn SpeechTranslationModelV4StreamPart::to_stream_event(
       start_second~,
       end_second~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       SpeechTranslationSourceTranscriptPartial(
         id~,
@@ -275,7 +275,7 @@ pub fn SpeechTranslationModelV4StreamPart::to_stream_event(
       start_second~,
       end_second~,
       channel_index~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       SpeechTranslationSourceTranscriptFinal(
         id~,
@@ -292,7 +292,7 @@ pub fn SpeechTranslationModelV4StreamPart::to_stream_event(
       output_text~,
       duration_in_seconds~,
       usage~,
-      provider_metadata~
+      provider_metadata~,
     ) =>
       SpeechTranslationFinish(
         source_text~,

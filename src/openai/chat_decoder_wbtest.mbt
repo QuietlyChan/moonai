@@ -155,7 +155,7 @@ test "official OpenAI Chat decodes citations and detailed usage" {
   assert_eq(response.content.length(), 3)
   match response.content[2] {
     @provider.GeneratedSourceOutput(
-      @provider.GeneratedUrlSource(id~, url~, title~, ..)
+      @provider.GeneratedUrlSource(id~, url~, title~, ..),
     ) => {
       assert_eq(id, "source-0")
       assert_eq(url, "https://www.moonbitlang.com/")
@@ -316,7 +316,7 @@ test "official OpenAI Chat stream owns metadata citations tools and usage" {
         assert_eq(metadata.created_at, Some(1700000001))
       }
       @provider.V4SourceReady(
-        @provider.V4UrlSource(url="https://moonbitlang.com", ..)
+        @provider.V4UrlSource(url="https://moonbitlang.com", ..),
       ) => source_count = source_count + 1
       @provider.V4ToolCallReady(call) => {
         tool_count = tool_count + 1
@@ -407,7 +407,7 @@ test "official OpenAI Chat flushes partial tools after stream errors" {
     terminal.events.any(event => {
       event
       is @provider.V4ToolCallReady(
-        { tool_call_id: "call_1", tool_name: "lookup", input: "{", .. }
+        { tool_call_id: "call_1", tool_name: "lookup", input: "{", .. },
       )
     }),
   )

@@ -111,7 +111,7 @@ test "zai warns for unsupported sampling settings and restricts tool choice" {
     warnings[3]
     is @provider.Warning::Unsupported(
       feature="toolChoice required",
-      details="Z.AI currently supports only automatic tool selection."
+      details="Z.AI currently supports only automatic tool selection.",
     ),
   )
   let none_options = @provider.LanguageModelV4CallOptions::new(

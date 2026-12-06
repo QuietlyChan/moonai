@@ -159,7 +159,7 @@ test "schema-invalid Anthropic chunks become non-terminal stream errors" {
       assert_true(
         error.data
         is Some(
-          { "type": "content_block_delta", "index": Number(index, ..), .. }
+          { "type": "content_block_delta", "index": Number(index, ..), .. },
         ) &&
         index == 0.0,
       )
@@ -277,7 +277,7 @@ test "Anthropic streams pre-populated tool calls across message boundaries" {
           name: "lookup",
           arguments: "{\"city\":\"Shanghai\"}",
           ..
-        }
+        },
       )
     }),
   )
@@ -853,7 +853,7 @@ test "Anthropic maps text citations to normalized sources" {
   }
   match response.content[1] {
     @provider.GeneratedSourceOutput(
-      @provider.GeneratedUrlSource(url~, title~, provider_metadata~, ..)
+      @provider.GeneratedUrlSource(url~, title~, provider_metadata~, ..),
     ) => {
       assert_eq(url, "https://example.com/article")
       assert_eq(title, Some("Example article"))
@@ -872,7 +872,7 @@ test "Anthropic maps text citations to normalized sources" {
         filename~,
         provider_metadata~,
         ..
-      )
+      ),
     ) => {
       assert_eq(media_type, "application/pdf")
       assert_eq(title, "Guide")
@@ -893,7 +893,7 @@ test "Anthropic maps text citations to normalized sources" {
         filename~,
         provider_metadata~,
         ..
-      )
+      ),
     ) => {
       assert_eq(media_type, "text/plain")
       assert_eq(title, "Reference")
@@ -1004,7 +1004,7 @@ test "Anthropic web fetch results register documents for later citations" {
   assert_eq(response.content.length(), 3)
   match response.content[2] {
     @provider.GeneratedSourceOutput(
-      @provider.GeneratedDocumentSource(media_type~, title~, filename~, ..)
+      @provider.GeneratedDocumentSource(media_type~, title~, filename~, ..),
     ) => {
       assert_eq(media_type, "text/plain")
       assert_eq(title, "https://example.com/guide")
@@ -1035,7 +1035,7 @@ test "Anthropic web fetch results register documents for later citations" {
           media_type="text/plain",
           title="Fetched guide",
           ..
-        )
+        ),
       )
     }),
   )
@@ -1258,7 +1258,7 @@ test "Anthropic emits complete MCP parts immediately and normalizes code deltas"
       event
       is @provider.ToolInputDelta(
         id="code-1",
-        delta="{\"type\": \"programmatic-tool-call\",\"code\":\"print(1)\"}"
+        delta="{\"type\": \"programmatic-tool-call\",\"code\":\"print(1)\"}",
       )
     }),
   )
@@ -1271,7 +1271,7 @@ test "Anthropic emits complete MCP parts immediately and normalizes code deltas"
           id: "code-1",
           arguments: "{\"type\": \"programmatic-tool-call\",\"code\":\"print(1)\"}",
           ..
-        }
+        },
       )
     }),
   )
@@ -1523,7 +1523,7 @@ test "Anthropic normalizes hosted tool results and search sources" {
   }
   match response.content[4] {
     @provider.GeneratedSourceOutput(
-      @provider.GeneratedUrlSource(url~, title~, provider_metadata~, ..)
+      @provider.GeneratedUrlSource(url~, title~, provider_metadata~, ..),
     ) => {
       assert_eq(url, "https://example.com/search")
       assert_eq(title, Some("Search result"))

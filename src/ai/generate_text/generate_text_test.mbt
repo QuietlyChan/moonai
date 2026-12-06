@@ -1410,7 +1410,7 @@ async test "generate_text rejects unsigned approval replay when signing is confi
     @generate_text.InvalidToolApprovalSignatureError(
       approval_id~,
       tool_call_id~,
-      reason~
+      reason~,
     ) => {
       assert_eq(approval_id, expected_approval_id)
       assert_eq(tool_call_id, "call-unsigned")

@@ -196,7 +196,7 @@ fn compatible_v4_tool_result_content_json(
       data~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       Map(
         [

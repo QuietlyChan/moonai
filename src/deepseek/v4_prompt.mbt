@@ -61,7 +61,7 @@ fn deepseek_v4_tool_result_content_json(
       data~,
       media_type~,
       filename~,
-      provider_options~
+      provider_options~,
     ) =>
       Json::object(
         Map(
@@ -458,7 +458,7 @@ fn convert_v4_prompt_to_deepseek(
                 data~,
                 media_type~,
                 filename~,
-                provider_options=part_options
+                provider_options=part_options,
               ) => {
                 let converted = deepseek_v4_image_content_part(
                   data,

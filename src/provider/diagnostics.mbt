@@ -90,7 +90,7 @@ pub(all) enum Warning {
 pub suberror NoSuchProviderReferenceError {
   NoSuchProviderReferenceError(
     provider~ : String,
-    available_providers~ : Array[String]
+    available_providers~ : Array[String],
   )
 }
 
@@ -112,7 +112,7 @@ pub(all) suberror APICallError {
     response_body~ : String,
     is_retryable~ : Bool,
     data~ : Json?,
-    cause~ : String?
+    cause~ : String?,
   )
 }
 
@@ -168,7 +168,7 @@ pub(all) suberror TypeValidationError {
   TypeValidationError(
     value~ : Json,
     cause~ : String,
-    context~ : TypeValidationContext?
+    context~ : TypeValidationContext?,
   )
 }
 
@@ -319,7 +319,7 @@ pub(all) suberror LoadAPIKeyError {
     environment_variable_name~ : String,
     api_key_parameter_name~ : String,
     description~ : String,
-    message~ : String
+    message~ : String,
   )
 }
 
@@ -332,7 +332,7 @@ pub(all) suberror LoadSettingError {
     environment_variable_name~ : String,
     setting_name~ : String,
     description~ : String,
-    message~ : String
+    message~ : String,
   )
 }
 
@@ -355,7 +355,7 @@ pub(all) suberror ToolChoiceViolationError {
     finish_reason~ : LanguageModelV4FinishReason,
     provider~ : String,
     model_id~ : String,
-    content~ : Array[LanguageModelV4Content]
+    content~ : Array[LanguageModelV4Content],
   )
 }
 
@@ -371,7 +371,7 @@ pub(all) suberror ProviderTimeoutError {
   ProviderTimeoutError(
     provider~ : String,
     operation~ : String,
-    timeout_ms~ : Int32
+    timeout_ms~ : Int32,
   )
 }
 
@@ -399,7 +399,7 @@ pub(all) suberror TooManyEmbeddingValuesForCallError {
     provider~ : String,
     model_id~ : String,
     max_embeddings_per_call~ : Int32,
-    values~ : Array[String]
+    values~ : Array[String],
   )
 }
 

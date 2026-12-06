@@ -22,7 +22,7 @@ test "video V4 file conversion preserves URL and inline data" {
     is VideoV4Data(
       data="dmlkZW8=",
       media_type="video/mp4",
-      provider_options=options
+      provider_options=options,
     ) &&
     options.length() == 0,
   )

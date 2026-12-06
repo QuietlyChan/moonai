@@ -15,7 +15,7 @@ pub(all) enum ModelContentPart {
   ModelFileReference(
     reference~ : @provider.ProviderReference,
     media_type~ : String,
-    filename~ : String
+    filename~ : String,
   )
   ModelReasoning(String)
   ModelReasoningFileUrl(url~ : String, media_type~ : String)
@@ -27,7 +27,7 @@ pub(all) enum ModelContentPart {
   ModelToolApprovalResponsePart(response~ : ModelToolApprovalResponse)
   ModelPartProviderOptions(
     part~ : ModelContentPart,
-    options~ : Map[String, Json]
+    options~ : Map[String, Json],
   )
 }
 
@@ -229,19 +229,19 @@ pub(all) enum ModelToolResultContentPart {
     url~ : String,
     media_type~ : String,
     filename~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   ModelToolResultFileData(
     data~ : String,
     media_type~ : String,
     filename~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   ModelToolResultFileReference(
     reference~ : @provider.ProviderReference,
     media_type~ : String,
     filename~ : String,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   ModelToolResultCustom(provider_options~ : Map[String, Json])
 }
@@ -254,13 +254,13 @@ pub(all) enum ModelToolResultOutput {
   ModelToolJson(value~ : Json, provider_options~ : Map[String, Json])
   ModelToolExecutionDenied(
     reason~ : String?,
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
   ModelToolErrorText(value~ : String, provider_options~ : Map[String, Json])
   ModelToolErrorJson(value~ : Json, provider_options~ : Map[String, Json])
   ModelToolContent(
     value~ : Array[ModelToolResultContentPart],
-    provider_options~ : Map[String, Json]
+    provider_options~ : Map[String, Json],
   )
 }
 

@@ -4,7 +4,7 @@ pub(all) enum TypeValidationResult[T] {
   TypeValidationSuccess(value~ : T, raw_value~ : Json)
   TypeValidationFailure(
     error~ : @provider.TypeValidationError,
-    raw_value~ : Json
+    raw_value~ : Json,
   )
 }
 
@@ -15,7 +15,7 @@ pub(all) enum ParseJsonResult[T] {
   ParseJsonFailure(error~ : @provider.JSONParseError, raw_value~ : Json?)
   ParseJsonValidationFailure(
     error~ : @provider.TypeValidationError,
-    raw_value~ : Json
+    raw_value~ : Json,
   )
 }
 
@@ -45,7 +45,7 @@ pub fn[T] validate_types(
     @provider.TypeValidationError(
       value=existing_value,
       cause~,
-      context=existing_context
+      context=existing_context,
     ) => {
       let existing = @provider.TypeValidationError(
         value=existing_value,
